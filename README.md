@@ -6,6 +6,7 @@
 [![MCP](https://img.shields.io/badge/MCP-stdio-purple.svg)](server.json)
 [![Engine: lite-v1.0.0](https://img.shields.io/badge/engine-lite--v1.0.0-orange.svg)](pyproject.toml)
 [![Zero Java / Docker](https://img.shields.io/badge/runtime-zero%20Java%20%2F%20Docker-brightgreen.svg)](#)
+[![Glama MCP](https://glama.ai/mcp/servers/laurange7/OuiouiChocolatineMCP/badge)](https://glama.ai/mcp/servers/laurange7/OuiouiChocolatineMCP)
 
 > Le serveur MCP local qui maintient un français de France (`fr-FR`) propre sur les LLM —
 > **zéro Java, zéro Docker, zéro réseau, ~10 ms / 500 mots à chaud.**
