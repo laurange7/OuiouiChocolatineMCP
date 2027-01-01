@@ -2,7 +2,7 @@
 """Zero-Java, zero-network French spelling engine (`--engine lite`, Apache-2.0).
 
 Pure Python stdlib engine backed by the bundled MPL-2.0 Grammalecte/Dicollecte
-inflected word list (`skills/french-prose-craft/data/fr_words.txt.gz`).
+inflected word list (`data/fr_words.txt.gz`).
 """
 
 from __future__ import annotations
@@ -26,8 +26,17 @@ from lite_rules import (  # type: ignore[import-not-found]  # noqa: E402
 
 LITE_ENGINE_VERSION = "1.0.0"
 
-DEFAULT_LEXICON_PATH = Path(__file__).resolve().parent.parent / "data" / "fr_words.txt.gz"
-DEFAULT_MORPH_PATH = Path(__file__).resolve().parent.parent / "data" / "fr_morph.txt.gz"
+def _resolve_data_dir() -> Path:
+    here = Path(__file__).resolve().parent
+    for candidate in (here.parent / "data", here / "ouioui_chocolatine_mcp_data" / "data"):
+        if (candidate / "fr_words.txt.gz").exists():
+            return candidate
+    return here.parent / "data"
+
+
+_DATA_DIR = _resolve_data_dir()
+DEFAULT_LEXICON_PATH = _DATA_DIR / "fr_words.txt.gz"
+DEFAULT_MORPH_PATH = _DATA_DIR / "fr_morph.txt.gz"
 _ASCII_ALPHA = "abcdefghijklmnopqrstuvwxyz-"
 
 # Productive French prefixes accepted before a valid lexicon stem (`len(stem) >= 4`).
@@ -177,6 +186,23 @@ def _edits1_ascii(word: str) -> set[str]:
     return set(deletes + transposes + replaces + inserts)
 
 
+_MASK_RE = re.compile(
+    r"^[ \t]*(`{3,})[^\n]*\n.*?^[ \t]*\1`*[ \t]*$"  # backtick fenced block
+    r"|^[ \t]*(~{3,})[^\n]*\n.*?^[ \t]*\2~*[ \t]*$"  # tilde fenced block
+    r"|`[^`\n]+`"  # inline code
+    r"|(?<=\])\([^)\s]*\)"  # Markdown link target
+    r"|https?://[^\s)>\]]+",  # bare URL
+    re.DOTALL | re.MULTILINE,
+)
+
+
+def mask_code_and_urls(text: str) -> str:
+    """Blank fenced/inline code and URLs with spaces (newlines kept) so offsets stay exact."""
+    if "`" not in text and "~~~" not in text and "://" not in text and "](" not in text:
+        return text
+    return _MASK_RE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+
+
 def _strip_inline_md(text: str) -> tuple[str, list[int] | None]:
     """Strip inline Markdown emphasis markers while mapping cleaned indices back to `text`."""
     if "*" not in text and "_" not in text:
@@ -262,7 +288,7 @@ class LiteSpellSession:
         if not path.exists():
             raise FileNotFoundError(
                 f"French lite lexicon not found at {path}. "
-                "Run skills/french-prose-craft/scripts/build_lexicon.py to generate it."
+                "Ensure data/fr_words.txt.gz is present inside the package."
             )
         opener = gzip.open if path.suffix == ".gz" else open
         with opener(path, "rt", encoding="utf-8") as fh:
@@ -389,6 +415,7 @@ class LiteSpellSession:
         mode: str = "prose",
     ) -> dict[str, Any]:
         """Check French text and return the same JSON report schema as `lt_check.check_text_lt`."""
+        text = mask_code_and_urls(text)  # lt-http is untouched; only lite masks
         source_terms = _build_source_terms(source_text)
         rule_matches, covered_spans = run_lite_rules(
             text, words=self.words, source_terms=source_terms, mode=mode, morph=self.morph
@@ -448,6 +475,8 @@ class LiteSpellSession:
                     "rule": "FR_SPELLING_RULE",
                     "message": f"Faute d’orthographe possible : « {raw_tok} ».",
                     "context": _build_context(text, orig_start, orig_end),
+                    "offset": orig_start,
+                    "length": orig_end - orig_start,
                     "replacements": repls,
                 }
             )

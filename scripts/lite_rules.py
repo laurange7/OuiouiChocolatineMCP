@@ -445,7 +445,7 @@ _NON_VERB_ER_WORDS = frozenset(
     }
 )
 
-# 5c. Short-window subject-verb agreement (Ticket 15).
+# 5c. Short-window subject-verb agreement.
 # Unambiguous finite-verb mismatches per subject pronoun group.
 _SV_PRON_FIXES: dict[str, dict[str, str]] = {
     "je": {
@@ -566,7 +566,7 @@ _ORPHAN_PP_SUBJ_RE = re.compile(
 )
 _ORPHAN_PP_PASSIVE_FOLLOW_RE = re.compile(r"^\s+(?:à|au|aux|par|pour|en)\b", flags=re.IGNORECASE)
 
-# 5d. Explicit subjunctive triggers (Ticket 17; `après que` intentionally excluded).
+# 5d. Explicit subjunctive triggers (`après que` intentionally excluded).
 _SUBJ_TRIGGER_RE = re.compile(
     r"\b((?:il\s+(?:faut|faudra|faudrait|fallait)|faut|bien|pour|afin|avant|sans)\s+qu(?:e\s+|['’])|"
     r"quoiqu(?:e\s+|['’]))"
@@ -623,7 +623,7 @@ _SUBJ_IND_TO_SUBJ: dict[str, dict[str, str]] = {
     },
 }
 
-# 12. Balanced delimiters & broken Markdown emphasis punctuation (Ticket 19).
+# 12. Balanced delimiters & broken Markdown emphasis punctuation.
 _PARA_SPAN_RE = re.compile(r"(?:[^\n]|\n(?!\s*\n))+")
 _INLINE_CODE_SPAN_RE = re.compile(r"```.*?```|`[^`\n]*`", flags=re.DOTALL)
 _LIST_MARKER_CLOSE_PAREN_RE = re.compile(
@@ -631,7 +631,7 @@ _LIST_MARKER_CLOSE_PAREN_RE = re.compile(
 )
 _MD_PUNCT_STAR_RE = re.compile(r"(?<!\*)([»”\"]?[.!?;:,…]|[»”\"])([ \t]+)(\*(?!\*|\s))([A-Za-zÀ-ÖØ-öø-ÿŒœÆæ])")
 
-# 8. Multi-token hyphenations, lexical inversions, `fr-FR` numeric regionalisms, and pleonasms (Ticket 13).
+# 8. Multi-token hyphenations, lexical inversions, `fr-FR` numeric regionalisms, and pleonasms.
 _MULTITOKEN_HYPHEN_MAP: dict[str, str] = {
     "back office": "back-office",
     "front office": "front-office",
@@ -752,7 +752,7 @@ _PLEONASM_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     ),
 )
 
-# 9. Institutional conventions (`fr-FR` administrative typography, Ticket 14).
+# 9. Institutional conventions (`fr-FR` administrative typography).
 _MINISTERE_DOMAINS = (
     "affaires étrangères",
     "agriculture",
@@ -800,7 +800,7 @@ _D_ICI_TEMP_RE = re.compile(
     flags=re.IGNORECASE,
 )
 
-# 10. Core homophones and `-é`/`-er` confusion (Ticket 16).
+# 10. Core homophones and `-é`/`-er` confusion.
 _A_LOCUTION_RE = re.compile(
     r"\b(a)\s+(peine|nouveau|présent|propos|travers|côté|cause|jamais|vrai|droite|gauche|midi|minuit|bientôt|demain|hier)\b",
     flags=re.IGNORECASE,
@@ -1001,7 +1001,7 @@ def morph_traits(
     *,
     allow_prefix_fallback: bool = True,
 ) -> MorphTraits:
-    """Return normalized morphological traits for `word` (shared by Tickets 12/15/17)."""
+    """Return normalized morphological traits for `word`."""
     if not morph or not word:
         return _EMPTY_TRAITS
     wl = word.lower().replace("’", "'")
@@ -1447,6 +1447,8 @@ def run_lite_rules(
                 "rule": rule,
                 "message": message,
                 "context": _build_context(text, start, end),
+                "offset": start,
+                "length": end - start,
                 "replacements": replacements[:3],
             }
         )
@@ -2185,7 +2187,7 @@ def run_lite_rules(
                 [repl],
             )
 
-    # 5c. Short-window subject-verb agreement & bare past participle (Ticket 15).
+    # 5c. Short-window subject-verb agreement & bare past participle.
     for m in _SV_PRON_VERB_RE.finditer(text):
         subj, verb = m.group(1), m.group(2)
         subj_l = subj.lower()
@@ -2320,7 +2322,7 @@ def run_lite_rules(
                 [],
             )
 
-    # 5d. Explicit subjunctive triggers followed by wrong indicative (Ticket 17).
+    # 5d. Explicit subjunctive triggers followed by wrong indicative.
     if "que" in text_l or "qu'" in text_l or "qu’" in text_l or "quoiqu" in text_l:
         for m in _SUBJ_TRIGGER_RE.finditer(text):
             trig, subj, verb = m.group(1), m.group(2), m.group(3)
@@ -2345,7 +2347,7 @@ def run_lite_rules(
                 [fixed],
             )
 
-    # 8a. Multi-token hyphenations (Ticket 13).
+    # 8a. Multi-token hyphenations.
     for m in _MULTITOKEN_HYPHEN_RE.finditer(text):
         src = m.group(1)
         key = " ".join(src.lower().replace("’", "'").split())
@@ -2429,7 +2431,7 @@ def run_lite_rules(
                 [repl],
             )
 
-    # 9a. Institutional conventions: capitalized ministerial domains (Ticket 14).
+    # 9a. Institutional conventions: capitalized ministerial domains.
     for m in _MINISTERE_DOMAIN_RE.finditer(text):
         prefix, domain = m.group(1), m.group(2)
         if domain[:1].isupper():
@@ -2457,7 +2459,7 @@ def run_lite_rules(
                 [repl],
             )
 
-    # 10. Core homophones & `-é`/`-er` confusion (Ticket 16).
+    # 10. Core homophones & `-é`/`-er` confusion.
     if " a " in text_l:
         for m in _A_LOCUTION_RE.finditer(text):
             prev = _prev_word(text, m.start(1))
@@ -2849,7 +2851,7 @@ def run_lite_rules(
                     [_match_case(tok, cand_inf)],
                 )
 
-    # 11. Document-level `tu`/`vous` consistency outside quoted segments (Ticket 18).
+    # 11. Document-level `tu`/`vous` consistency outside quoted segments.
     has_tu_hint = any(k in text_l for k in ("tu", "te ", "toi", "ton ", "ta ", "tes ", "t'", "t’"))
     has_vous_hint = any(
         k in text_l
@@ -2895,7 +2897,7 @@ def run_lite_rules(
                     [],
                 )
 
-    # 12. Balanced parentheses/guillemets & broken Markdown emphasis punctuation (Ticket 19).
+    # 12. Balanced parentheses/guillemets & broken Markdown emphasis punctuation.
     if "(" in text or ")" in text or "«" in text or "»" in text or "*" in text:
         clean_text = (
             _INLINE_CODE_SPAN_RE.sub(lambda q: " " * (q.end() - q.start()), text)

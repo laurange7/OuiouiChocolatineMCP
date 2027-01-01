@@ -148,14 +148,10 @@ def _filter_matches(
                         and re.search(rf"{prefix}{re.escape(norm_span.upper())}{suffix}", norm_source)
                     ):
                         continue
-        kept.append(
-            {
-                "rule": rule_id,
-                "message": message,
-                "context": context,
-                "replacements": replacements,
-            }
-        )
+        item = {"rule": rule_id, "message": message, "context": context, "replacements": replacements}
+        if isinstance(offset, int) and isinstance(length, int) and offset >= 0 and length > 0:
+            item.update(offset=offset, length=length)
+        kept.append(item)
     return kept
 
 
@@ -322,13 +318,23 @@ def apply_json_patches(text: str, patches: list[dict[str, str]]) -> dict[str, An
     out = text
     applied = 0
     unmatched = 0
-    for p in patches:
-        if p["find"] in out:
+    ambiguous: list[int] = []
+    for i, p in enumerate(patches):
+        n = out.count(p["find"]) if p["find"] else 0
+        if n == 1:
             out = out.replace(p["find"], p["replace"], 1)
             applied += 1
-        else:
+        elif n == 0:
             unmatched += 1
-    return {"text": out, "applied_count": applied, "unmatched_count": unmatched}
+        else:
+            ambiguous.append(i)  # not applied: client must give a unique excerpt
+    return {
+        "text": out,
+        "applied_count": applied,
+        "unmatched_count": unmatched,
+        "ambiguous_count": len(ambiguous),
+        "ambiguous_indexes": ambiguous,
+    }
 
 
 def build_lt_patch_prompt(text: str, matches: list[dict[str, Any]]) -> str:
@@ -483,7 +489,7 @@ def main(argv: list[str] | None = None) -> int:
             args.file.write_text(res["text"], encoding="utf-8")
         else:
             sys.stdout.write(res["text"])
-        summary = {"applied_count": res["applied_count"], "unmatched_count": res["unmatched_count"]}
+        summary = {k: v for k, v in res.items() if k != "text"}
         print(json.dumps(summary), file=sys.stderr)
         return 0
 

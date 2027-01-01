@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ouioui-chocolatine-mcp"
+version = "1.0.0"
+description = "Zero-Java, zero-network local stdio MCP server for French (fr-FR) prose checking and surgical micro-patching."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+keywords = ["mcp", "french", "fr-fr", "proofreading", "spellcheck", "grammar", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Natural Language :: French",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/laurange7/OuiouiChocolatineMCP"
+Repository = "https://github.com/laurange7/OuiouiChocolatineMCP"
+Issues = "https://github.com/laurange7/OuiouiChocolatineMCP/issues"
+
+[project.scripts]
+ouioui-chocolatine-mcp = "mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"scripts/mcp_server.py" = "mcp_server.py"
+"scripts/lite_engine.py" = "lite_engine.py"
+"scripts/lite_rules.py" = "lite_rules.py"
+"scripts/lt_check.py" = "lt_check.py"
+"data/fr_words.txt.gz" = "ouioui_chocolatine_mcp_data/data/fr_words.txt.gz"
+"data/fr_morph.txt.gz" = "ouioui_chocolatine_mcp_data/data/fr_morph.txt.gz"
+"data/LICENSE-FR-LEXICON.txt" = "ouioui_chocolatine_mcp_data/data/LICENSE-FR-LEXICON.txt"
+"data/LICENSE-FR-MORPH.txt" = "ouioui_chocolatine_mcp_data/data/LICENSE-FR-MORPH.txt"
+"LICENSE" = "ouioui_chocolatine_mcp_data/LICENSE"
+"NOTICE" = "ouioui_chocolatine_mcp_data/NOTICE"
+"SKILL.md" = "ouioui_chocolatine_mcp_data/SKILL.md"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/scripts",
+    "/data",
+    "/tests",
+    "/.github",
+    "/LICENSE",
+    "/NOTICE",
+    "/README.md",
+    "/SKILL.md",
+    "/server.json",
+    "/pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

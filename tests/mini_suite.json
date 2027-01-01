@@ -1,0 +1,288 @@
+{
+  "version": "1.0",
+  "description": "Mini jeu de test public OuiouiChocolatineMCP (fr-FR, zéro PII, zéro dépendance externe).",
+  "fault_cases": [
+    {
+      "id": "accord-01",
+      "family": "accord",
+      "text": "Il a manger la pomme avant de partir.",
+      "expected_rules": ["FR_E_ER_CONFUSION"]
+    },
+    {
+      "id": "accord-02",
+      "family": "accord",
+      "text": "Nous avons décider de reporter la réunion.",
+      "expected_rules": ["FR_E_ER_CONFUSION"]
+    },
+    {
+      "id": "accord-03",
+      "family": "accord",
+      "text": "Elle veux partir maintenant avant la pluie.",
+      "expected_rules": ["FR_SUBJECT_VERB_AGREEMENT"]
+    },
+    {
+      "id": "accord-04",
+      "family": "accord",
+      "text": "Ils parle trop fort dans la salle.",
+      "expected_rules": ["FR_SUBJECT_VERB_AGREEMENT"]
+    },
+    {
+      "id": "accord-05",
+      "family": "accord",
+      "text": "Nous parlent rapidement avant le départ.",
+      "expected_rules": ["FR_SUBJECT_VERB_AGREEMENT"]
+    },
+    {
+      "id": "accord-06",
+      "family": "accord",
+      "text": "Des dossier importants attendent votre signature.",
+      "expected_rules": ["FR_AGREEMENT_RULE"]
+    },
+    {
+      "id": "accord-07",
+      "family": "accord",
+      "text": "Il a fini de preparer le rapport et il a oublier sa clé.",
+      "expected_rules": ["FR_E_ER_CONFUSION"]
+    },
+    {
+      "id": "elision-01",
+      "family": "elision",
+      "text": "Il regarde le arbre planté devant la mairie.",
+      "expected_rules": ["FR_ELISION_RULE"]
+    },
+    {
+      "id": "elision-02",
+      "family": "elision",
+      "text": "Elle a attendu la heure de départ en silence.",
+      "expected_rules": ["FR_ELISION_RULE"]
+    },
+    {
+      "id": "elision-03",
+      "family": "elision",
+      "text": "Il a vu la école au bout de la rue.",
+      "expected_rules": ["FR_ELISION_RULE"]
+    },
+    {
+      "id": "elision-04",
+      "family": "elision",
+      "text": "Le roman raconte la vie de un l'héros courageux.",
+      "expected_rules": ["FR_ELISION_RULE"]
+    },
+    {
+      "id": "elision-05",
+      "family": "elision",
+      "text": "Il a cueilli l'haricot vert au fond du jardin.",
+      "expected_rules": ["FR_ELISION_RULE"]
+    },
+    {
+      "id": "homophones-01",
+      "family": "homophones",
+      "text": "Il est sensé venir demain matin.",
+      "expected_rules": ["FR_HOMOPHONE_SYNTAX"]
+    },
+    {
+      "id": "homophones-02",
+      "family": "homophones",
+      "text": "Il est accusé à tord par son voisin.",
+      "expected_rules": ["FR_HOMOPHONE_SYNTAX"]
+    },
+    {
+      "id": "homophones-03",
+      "family": "homophones",
+      "text": "Elle demande d'avantage de temps pour relire.",
+      "expected_rules": ["FR_HOMOPHONE_SYNTAX"]
+    },
+    {
+      "id": "homophones-04",
+      "family": "homophones",
+      "text": "Nous devons pallier à cette difficulté rapidement.",
+      "expected_rules": ["FR_HOMOPHONE_SYNTAX"]
+    },
+    {
+      "id": "homophones-05",
+      "family": "homophones",
+      "text": "Il faut se rappeler de ce détail important.",
+      "expected_rules": ["FR_HOMOPHONE_SYNTAX"]
+    },
+    {
+      "id": "homophones-06",
+      "family": "homophones",
+      "text": "Il a eut beaucoup de chance ce matin.",
+      "expected_rules": ["FR_HOMOPHONE_SYNTAX"]
+    },
+    {
+      "id": "fuites-01",
+      "family": "fuites",
+      "text": "Le dossier est prêt 你好 pour validation finale.",
+      "expected_rules": ["FR_CJK_LEAK"]
+    },
+    {
+      "id": "fuites-02",
+      "family": "fuites",
+      "text": "Nous attendons le feedback avant la deadline finale.",
+      "expected_rules": ["FR_EN_LEAK"]
+    },
+    {
+      "id": "fuites-03",
+      "family": "fuites",
+      "text": "Cette approche fait sens pour toute l'équipe.",
+      "expected_rules": ["FR_CALQUE"]
+    },
+    {
+      "id": "fuites-04",
+      "family": "fuites",
+      "text": "Nous voulons supporter une idée intéressante.",
+      "expected_rules": ["FR_CALQUE"]
+    },
+    {
+      "id": "fuites-05",
+      "family": "fuites",
+      "text": "Le résultat final est 東京 conforme aux attentes.",
+      "expected_rules": ["FR_CJK_LEAK"]
+    },
+    {
+      "id": "typographie-01",
+      "family": "typographie",
+      "text": "Il a dit \"bonjour\" en entrant dans la salle.",
+      "expected_rules": ["FR_TYPOGRAPHY_QUOTES"]
+    },
+    {
+      "id": "typographie-02",
+      "family": "typographie",
+      "text": "Avez-vous reçu le dossier ?",
+      "expected_rules": []
+    },
+    {
+      "id": "typographie-03",
+      "family": "typographie",
+      "text": "Le garcon a ouvert la fenetre et la porte.",
+      "expected_rules": ["FR_CEDILLA_RULE", "FR_SPELLING_RULE"]
+    },
+    {
+      "id": "typographie-04",
+      "family": "typographie",
+      "text": "A vrai dire, nous préférons attendre lundi.",
+      "expected_rules": ["FR_ACCENTED_CAP"]
+    },
+    {
+      "id": "typographie-05",
+      "family": "typographie",
+      "text": "La reponse est arrivee ce matin.",
+      "expected_rules": ["FR_SPELLING_RULE"]
+    },
+    {
+      "id": "typographie-06",
+      "family": "typographie",
+      "text": "Le serveur attend la commande ; il reste disponible: tout fonctionne.",
+      "expected_rules": ["FR_TYPOGRAPHY_SPACING"]
+    }
+  ],
+  "protected_cases": [
+    {
+      "id": "protected-01",
+      "text": "Les enfants jouent dans la cour de l'école."
+    },
+    {
+      "id": "protected-02",
+      "text": "Le héros du roman porte un manteau sombre."
+    },
+    {
+      "id": "protected-03",
+      "text": "Nous avons rendez-vous demain matin à la gare."
+    },
+    {
+      "id": "protected-04",
+      "text": "Il a dit « bonjour » en entrant dans la salle."
+    },
+    {
+      "id": "protected-05",
+      "text": "À vrai dire, cette décision nous convient parfaitement."
+    },
+    {
+      "id": "protected-06",
+      "text": "Le projet VeridianSys repose sur le protocole MCP-v2.",
+      "source_text": "Contexte technique : VeridianSys, MCP-v2."
+    },
+    {
+      "id": "protected-07",
+      "text": "Elle a préparé un rapport complet, clair et précis."
+    },
+    {
+      "id": "protected-08",
+      "text": "Les haricots verts cuisent doucement dans la casserole."
+    }
+  ],
+  "markdown_cases": [
+    {
+      "id": "md-01-backtick-fence",
+      "text": "Voici un exemple :\n```python\nmsg = \"This should not trigger\"\n# manger badword\n```\nLe texte après le bloc est parfaitement correct.",
+      "expect_errors": false
+    },
+    {
+      "id": "md-02-tilde-fence",
+      "text": "Autre bloc :\n~~~\nconst x = \"你好 world\";\n~~~\nTout fonctionne bien ici.",
+      "expect_errors": false
+    },
+    {
+      "id": "md-03-inline-code",
+      "text": "Utilisez la fonction `check_fr` avec l'option `remote_url`.",
+      "expect_errors": false
+    },
+    {
+      "id": "md-04-link-and-url",
+      "text": "Consultez la [documentation](https://example.org/foo_bar/baz) ou https://example.org/api/v1.",
+      "expect_errors": false
+    },
+    {
+      "id": "md-05-unclosed-fence",
+      "text": "Début normal.\n```python\nprint(\"ok\")\nIl a manger la pomme après la clôture manquante.",
+      "expect_errors": true,
+      "expected_rules": ["FR_E_ER_CONFUSION"]
+    }
+  ],
+  "patch_cases": [
+    {
+      "id": "patch-01-unique",
+      "text": "Il a manger la pomme.",
+      "patches": [{"find": "a manger", "replace": "a mangé"}],
+      "expected_text": "Il a mangé la pomme.",
+      "applied_count": 1,
+      "unmatched_count": 0,
+      "ambiguous_count": 0,
+      "ambiguous_indexes": []
+    },
+    {
+      "id": "patch-02-ambiguous",
+      "text": "Le chat dort. Le chat rêve.",
+      "patches": [{"find": "Le chat", "replace": "La chatte"}],
+      "expected_text": "Le chat dort. Le chat rêve.",
+      "applied_count": 0,
+      "unmatched_count": 0,
+      "ambiguous_count": 1,
+      "ambiguous_indexes": [0]
+    },
+    {
+      "id": "patch-03-unmatched",
+      "text": "Il fait beau aujourd'hui.",
+      "patches": [{"find": "pleut demain", "replace": "neige demain"}],
+      "expected_text": "Il fait beau aujourd'hui.",
+      "applied_count": 0,
+      "unmatched_count": 1,
+      "ambiguous_count": 0,
+      "ambiguous_indexes": []
+    },
+    {
+      "id": "patch-04-mixed",
+      "text": "Le chat dort. Le chat rêve. Il a manger.",
+      "patches": [
+        {"find": "Le chat", "replace": "La chatte"},
+        {"find": "a manger", "replace": "a mangé"}
+      ],
+      "expected_text": "Le chat dort. Le chat rêve. Il a mangé.",
+      "applied_count": 1,
+      "unmatched_count": 0,
+      "ambiguous_count": 1,
+      "ambiguous_indexes": [0]
+    }
+  ]
+}

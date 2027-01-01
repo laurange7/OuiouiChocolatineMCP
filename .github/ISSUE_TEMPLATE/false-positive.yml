@@ -1,0 +1,67 @@
+name: Faux positif / Faux négatif
+description: Signaler une alerte erronée (faux positif) ou une faute manquée (faux négatif) en français (fr-FR).
+title: "[FP/FN] "
+labels: ["rule-tuning"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type de signalement
+      options:
+        - Faux positif (alerte erronée)
+        - Faux négatif (faute manquée)
+    validations:
+      required: true
+
+  - type: textarea
+    id: sentence
+    attributes:
+      label: Phrase ou extrait concerné
+      description: Collez la phrase exacte (sans données personnelles).
+      placeholder: "Ex. : Il a manger la pomme."
+    validations:
+      required: true
+
+  - type: input
+    id: rule
+    attributes:
+      label: Règle déclenchée
+      description: Identifiant de la règle retourné par check_fr (ou « aucune » pour un faux négatif).
+      placeholder: "Ex. : FR_SPELLING_RULE, FR_E_ER_CONFUSION, aucune"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Correction attendue
+      description: Comportement attendu (aucune alerte, ou correction/règle souhaitée).
+      placeholder: "Ex. : Aucune alerte, ou suggérer « mangé »."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - prose (défaut)
+        - strict
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Moteur
+      options:
+        - lite (défaut)
+        - lt-http
+    validations:
+      required: true
+
+  - type: textarea
+    id: source_text
+    attributes:
+      label: Texte source (optionnel)
+      description: Si source_text était renseigné lors de l'appel à check_fr.
