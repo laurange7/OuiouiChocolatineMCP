@@ -85,9 +85,9 @@ pytest tests/test_mcp_server.py -q
 
 ---
 
-## Licences (spécifiques au MCP — zéro GPL, zéro LGPL)
+## Licences
 
-Le MCP n'a **pas** besoin des licences de dataset du benchmark (`CC-BY-4.0`) ni de `language-tool-python` (**GPL**) ni des règles XML de LanguageTool (**LGPL-2.1**). Voici uniquement ce qu'il embarque :
+Ce dépôt n'embarque **ni GPL, ni LGPL-2.1**. Voici les licences applicables à chaque composant :
 
 | Composant | Fichiers | Licence | Obligations clés |
 | :--- | :--- | :--- | :--- |
