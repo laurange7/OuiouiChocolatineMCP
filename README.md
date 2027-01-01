@@ -27,6 +27,7 @@ Mesures issues du dépôt source `prosevf-bench` (moteur `lite-v1.0.0`, `--mode 
 | **GEC `fdemelo` (`n=100`, détection source)** | — | **`99 %`** | Couverture quasi totale |
 | **300 phrases GEC (`qwen4` seul → `qwen4 + lite`)** | `165/300` (`55,0 %` EM) | **`168/300` (`56,0 %` EM)** | **+3 fixes, `0` régression** |
 | **`FLORES-200` `EN→FR` (`n=250`, `chrF++`)** | `64,84` | **`64,86`** | `+0,02` (`3` vraies coquilles corrigées) |
+| **`long_prose` (`6k / 24k / 64k`, `qwen4`)** | `160` alertes `lite` / `197` LT 6.8 | **`90 → 67` (`-25,6 %` post-patch)** / **`173` LT (`-12,2 %`)** | `0` rollback, `0` hypercorrection |
 | **Latence médiane à chaud (`500` mots)** | `929–975 ms` (LT 6.8 HTTP) | **`9,99 ms`** | **~93× plus rapide** (lexique en RAM) |
 
 ---
