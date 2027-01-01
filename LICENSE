@@ -1,0 +1,14 @@
+OuiouiChocolatineMCP — Licensing Summary
+
+Code (scripts/*.py, tests/*.py, SKILL.md):
+  Licensed under the Apache License, Version 2.0.
+  You may obtain a copy of the License at:
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Embedded data files (separate licenses, preserved in data/):
+  - data/fr_words.txt.gz: Mozilla Public License 2.0 (MPL-2.0)
+    See data/LICENSE-FR-LEXICON.txt (Dicollecte / Grammalecte v7.5).
+  - data/fr_morph.txt.gz: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+    See data/LICENSE-FR-MORPH.txt (derived from Lexique 3.83).
+
+No GPL (language-tool-python) or LGPL-2.1 (LanguageTool XML rules) code or data is included.

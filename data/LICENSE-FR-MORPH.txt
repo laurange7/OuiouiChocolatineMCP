@@ -1,0 +1,5 @@
+French morphological lookup (fr_morph.txt.gz) derived from Lexique 3.83 (OpenLexicon).
+Source: http://www.lexique.org/databases/Lexique383/Lexique383.tsv
+Citation: New, B., Pallier, C., Brysbaert, M., Ferrand, L. (2004). Lexique 2: A new French lexical database.
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+Modifications: Extracted lowercase ortho -> compact POS/gender/number tag sets.
