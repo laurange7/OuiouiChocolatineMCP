@@ -1,0 +1,10 @@
+OuiouiChocolatineMCP
+Copyright 2027 laurange7
+
+Code (scripts/*.py, tests/*.py, SKILL.md) is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Embedded data files are distributed under their own separate licenses (preserved in data/):
+- data/fr_words.txt.gz: Mozilla Public License 2.0 (MPL-2.0) — see data/LICENSE-FR-LEXICON.txt (Dicollecte / Grammalecte v7.5).
+- data/fr_morph.txt.gz: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) — see data/LICENSE-FR-MORPH.txt (derived from Lexique 3.83, New et al. 2004).
+
+No GPL (language-tool-python) or LGPL-2.1 (LanguageTool XML rules) code or data is included.
